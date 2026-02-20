@@ -1,6 +1,7 @@
 {
   "$schema": "https://turbo.build/schema.json",
   "globalPassThroughEnv": ["DATABASE_URL"],
+  "cacheDir": ".turbo/cache",
   "tasks": {
     "dev": {
       "persistent": true,
