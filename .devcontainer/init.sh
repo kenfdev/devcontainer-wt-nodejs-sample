@@ -16,6 +16,9 @@ WORKTREE_DIR_NAME=$(basename "$PWD")
 # Replace any non-alphanumeric character (except hyphen) with underscore, then lowercase.
 WORKTREE_NAME=$(echo "$WORKTREE_DIR_NAME" | sed 's/[^a-zA-Z0-9-]/_/g' | tr '[:upper:]' '[:lower:]')
 
+# Derive branch name for subdomain routing (slashes become hyphens, then sanitize).
+BRANCH_NAME=$(git branch --show-current | sed 's|/|-|g; s/[^a-zA-Z0-9-]/_/g' | tr '[:upper:]' '[:lower:]')
+
 # Detect project name: use PROJECT_NAME env var if set, otherwise derive from main repo directory.
 # The main repo directory is the parent of the git common dir.
 gitdir="$(git rev-parse --git-common-dir)"
@@ -39,6 +42,7 @@ docker network create "$NETWORK_NAME" 2>/dev/null || true
 
 cat > .devcontainer/.env <<EOF
 WORKTREE_NAME=${WORKTREE_NAME}
+BRANCH_NAME=${BRANCH_NAME}
 GIT_COMMON_DIR=${GIT_COMMON_DIR}
 MAIN_REPO_NAME=${MAIN_REPO_NAME}
 PROJECT_NAME=${PROJECT_NAME}
@@ -58,7 +62,7 @@ fi
 # The .env.app.template uses ${VARIABLE} placeholders.
 # All variables from init.sh are available for substitution.
 if [ -f ".env.app.template" ]; then
-  export WORKTREE_NAME MAIN_REPO_NAME PROJECT_NAME NETWORK_NAME
+  export WORKTREE_NAME BRANCH_NAME MAIN_REPO_NAME PROJECT_NAME NETWORK_NAME
   envsubst < .env.app.template > .devcontainer/.env.app
   echo "[devcontainer-wt] .env.app generated from template."
 else
