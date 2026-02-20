@@ -1,0 +1,14 @@
+{
+  "name": "@repo/api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun run --hot src/index.ts",
+    "build": "bun build src/index.ts --outdir dist --target bun"
+  },
+  "dependencies": {
+    "hono": "^4",
+    "drizzle-orm": "^0.38",
+    "@repo/db": "workspace:*"
+  }
+}
