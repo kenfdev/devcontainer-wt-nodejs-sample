@@ -51,6 +51,7 @@ services:
       - "devcontainer-wt.project=${PROJECT_NAME}"
       - "devcontainer-wt.worktree=${WORKTREE_NAME}"
       - "devcontainer-wt.worktree-dir=${LOCAL_WORKSPACE_FOLDER}"
+      - "devcontainer-wt.branch=${BRANCH_NAME}"
 
     # -------------------------------------------------------------------------
     # DO NOT EDIT — devcontainer-wt core environment
